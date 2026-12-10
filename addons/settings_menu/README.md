@@ -1,6 +1,6 @@
 # Settings Menu Lite for Godot 4 (free edition)
 
-A ready-to-use settings menu. 100% typed GDScript, no external assets.
+A ready-to-use settings menu implemented in C#, with no external assets.
 
 - **Audio**: one volume slider per audio bus (Master, Music, SFX), applied live.
 - **Graphics**: resolution, fullscreen / windowed, VSync.
@@ -8,7 +8,8 @@ A ready-to-use settings menu. 100% typed GDScript, no external assets.
 - Responsive layout (native Control nodes, `SIZE_EXPAND_FILL`), navigable with mouse, keyboard and gamepad.
 - English interface with a **built-in French translation** (used automatically for French-speaking players).
 
-Compatibility: Godot **4.2 and later**.
+Compatibility: Godot **4.2 .NET and later**. Open the project with the .NET-enabled
+Godot editor and build the project before running it.
 
 *Version française : voir `README.fr.md`.*
 
@@ -29,8 +30,8 @@ Settings Menu PRO. Your players' saved settings are kept.
 
 ## Installation (2 minutes)
 
-1. Copy the `addons/settings_menu/` folder into your project's `addons/` folder.
-2. Open **Project > Project Settings > Plugins** and enable **Settings Menu Lite**.
+1. Use the **Godot .NET** editor/build (4.2 or later) and copy the `addons/settings_menu/` folder into your project's `addons/` folder.
+2. Build the C# project, then open **Project > Project Settings > Plugins** and enable **Settings Menu Lite**.
    The `SettingsManager` autoload is added for you.
 3. (Recommended) In the **Audio** panel at the bottom of the editor, create the `Music` and `SFX`
    buses and assign them to your `AudioStreamPlayer` nodes. If they don't exist, the addon creates them at startup.
@@ -39,26 +40,24 @@ Settings Menu PRO. Your players' saved settings are kept.
 
 ## Opening the menu
 
-```gdscript
-const SETTINGS_MENU: PackedScene = preload("res://addons/settings_menu/SettingsMenu.tscn")
-
-func _on_settings_button_pressed() -> void:
-	var menu: Control = SETTINGS_MENU.instantiate()
-	menu.free_on_close = true
-	add_child(menu)
-	menu.closed.connect(_on_settings_closed)
+```csharp
+var menu = GD.Load<PackedScene>("res://addons/settings_menu/SettingsMenu.tscn")
+    .Instantiate<SettingsMenu>();
+menu.FreeOnClose = true;
+AddChild(menu);
+menu.Closed += OnSettingsClosed;
 ```
 
-You can also drop `SettingsMenu.tscn` into your scene, hide it, then call `open()`.
+You can also drop `SettingsMenu.tscn` into your scene, hide it, then call `Open()`.
 
 ### Scene options (Inspector)
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `pause_game_while_open` | `false` | Pauses the game while the menu is open. |
-| `free_on_close` | `false` | Frees the menu when it closes (otherwise it is hidden). |
-| `revert_unsaved_on_close` | `true` | "Close" reverts unsaved changes. |
-| `close_on_cancel` | `true` | Esc / B button closes the menu. |
+| `PauseGameWhileOpen` | `false` | Pauses the game while the menu is open. |
+| `FreeOnClose` | `false` | Frees the menu when it closes (otherwise it is hidden). |
+| `RevertUnsavedOnClose` | `true` | "Close" reverts unsaved changes. |
+| `CloseOnCancel` | `true` | Esc / B button closes the menu. |
 
 ## Appearance
 
@@ -67,17 +66,17 @@ In the `SettingsMenu` Inspector, **Appearance** group:
 
 | Option | Purpose |
 | --- | --- |
-| `color_preset` | Ready-made palette: Night, Light, Ocean, **Candy** (default), Dusk, or "Custom" to use the colours below |
-| `accent_color` | Main colour (active tab, Save button, sliders, switches) |
-| `panel_color` / `surface_color` | Window background / card background |
-| `text_color` / `muted_text_color` | Main text / secondary text |
-| `on_accent_color` | Text drawn on the main colour |
-| `corner_radius` | Corner rounding |
-| `max_panel_size` | Maximum panel size (below it, the panel uses 92% of the screen) |
-| `animate` | Open and close animations |
-| `custom_theme` | Your own `Theme`: fully replaces the generated one |
+| `ColorPreset` | Ready-made palette: Night, Light, Ocean, **Candy** (default), Dusk, or "Custom" to use the colours below |
+| `AccentColor` | Main colour (active tab, Save button, sliders, switches) |
+| `PanelColor` / `SurfaceColor` | Window background / card background |
+| `TextColor` / `MutedTextColor` | Main text / secondary text |
+| `OnAccentColor` | Text drawn on the main colour |
+| `CornerRadius` | Corner rounding |
+| `MaxPanelSize` | Maximum panel size (below it, the panel uses 92% of the screen) |
+| `Animate` | Open and close animations |
+| `CustomTheme` | Your own `Theme`: fully replaces the generated one |
 
-From code: change `color_preset` or the colours, then call `menu.apply_theme()`.
+From code: change `ColorPreset` or the colours, then call `menu.ApplyTheme()`.
 
 ## Buttons
 
@@ -96,16 +95,18 @@ From code: change `color_preset` or the colours, then call `menu.apply_theme()`.
 
 ## `SettingsManager` API
 
-```gdscript
-SettingsManager.set_volume("Music", 0.5)       # 0.0 to 1.0
-SettingsManager.set_resolution(Vector2i(1920, 1080))
-SettingsManager.set_fullscreen(true)
-SettingsManager.set_vsync(false)
-SettingsManager.save_settings()
-SettingsManager.reset_to_defaults()
+```csharp
+var settings = GetNode<SettingsManager>("/root/SettingsManager");
+settings.SetVolume("Music", 0.5f); // 0.0 to 1.0
+settings.SetResolution(new Vector2I(1920, 1080));
+settings.SetFullscreen(true);
+settings.SetVsync(false);
+settings.SaveSettings();
+settings.ResetToDefaults();
 ```
 
-Signals: `settings_loaded`, `settings_saved`, `settings_reset`, `setting_changed(section, key, value)`.
+Signals are exposed as C# events: `SettingsLoaded`, `SettingsSaved`, `SettingsReset`, and
+`SettingChanged(section, key, value)`.
 
 ## License
 

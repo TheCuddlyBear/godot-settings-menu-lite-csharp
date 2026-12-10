@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://addons/settings_menu/demo/Demo.gd" id="1_demo"]
+[ext_resource type="Script" path="res://addons/settings_menu/demo/Demo.cs" id="1_demo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_area"]
 bg_color = Color(0.13, 0.15, 0.22, 1)
