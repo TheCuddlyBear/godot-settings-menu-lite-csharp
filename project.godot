@@ -9,10 +9,6 @@ run/main_scene="res://addons/settings_menu/demo/Demo.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.2", "C#")
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/settings_menu/plugin.cfg")
-
 [autoload]
 
 SettingsManager="*res://addons/settings_menu/SettingsManager.cs"
