@@ -15,26 +15,24 @@ A clean, ready-to-use settings menu for Godot 4.2+. Add it in two minutes and sh
 - **Mouse, keyboard and gamepad** navigation.
 - **5 colour themes** (Night, Light, Ocean, Candy, Dusk) or your own colours, all from the Inspector.
 - **English UI with a built-in French translation**, picked automatically from the player's language.
-- **100% typed GDScript**, native Control nodes, no external assets.
+- **C# addon**, native Control nodes, no external assets.
 - Demo scene included.
 
 ![Themes (shown with the PRO edition's extra Controls tab)](screenshots/themes.png)
 
 ## Installation
 
-1. Install from the Godot Asset Library, or copy `addons/settings_menu/` into your project's `addons/` folder.
-2. Open **Project > Project Settings > Plugins** and enable **Settings Menu Lite**. The `SettingsManager` autoload is added for you.
+1. Use the **Godot .NET** editor/build (4.2 or later), then install from the Godot Asset Library or copy `addons/settings_menu/` into your project's `addons/` folder.
+2. Build the C# project, then open **Project > Project Settings > Plugins** and enable **Settings Menu Lite**. The `SettingsManager` autoload is added for you.
 3. Try it: open `addons/settings_menu/demo/Demo.tscn` and press **F6**.
 
 ## Usage
 
-```gdscript
-const SETTINGS_MENU: PackedScene = preload("res://addons/settings_menu/SettingsMenu.tscn")
-
-func _on_settings_button_pressed() -> void:
-	var menu: Control = SETTINGS_MENU.instantiate()
-	menu.free_on_close = true
-	add_child(menu)
+```csharp
+var menu = GD.Load<PackedScene>("res://addons/settings_menu/SettingsMenu.tscn")
+    .Instantiate<SettingsMenu>();
+menu.FreeOnClose = true;
+AddChild(menu);
 ```
 
 Full documentation: [addons/settings_menu/README.md](addons/settings_menu/README.md) (French: [README.fr.md](addons/settings_menu/README.fr.md)).

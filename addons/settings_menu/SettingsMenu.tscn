@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/settings_menu/SettingsMenu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://addons/settings_menu/SettingsMenu.cs" id="1_menu"]
 
 [node name="SettingsMenu" type="Control"]
 process_mode = 3
